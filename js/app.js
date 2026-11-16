@@ -4040,6 +4040,10 @@
       choices.hidden = true;
       choices.innerHTML = "";
     }
+    /* Jay 2026-11-13: Write has no sound. No speak button there, and the word
+       plays by itself only after a mistake. */
+    const speakBtn = $("#btn-speak");
+    if (speakBtn) speakBtn.hidden = learn.mode === "C";
     learn.startedAt = Date.now();
     renderRepeatRow();
   }
@@ -4173,7 +4177,7 @@
         started_at: startedAt,
       });
       shakeCard();
-      await replayEnglish(cur.en, 3);
+      await replayEnglish(cur.en, 5);
       learn.mustCopy = true;
       learn.pendingNxt = nxt;
       learn.typed = "";
@@ -4200,7 +4204,7 @@
       errors: ok ? 0 : 1,
       started_at: startedAt,
     });
-    if (ok) dingOk();
+    if (ok && learn.mode !== "C") dingOk();
     await advanceLearn(nxt, hitTwo, ok);
   }
 
@@ -5268,6 +5272,8 @@
       btn.addEventListener("click", function () {
         setVoice(btn.getAttribute("data-voice"));
         const set = currentSet();
+        /* Jay 2026-11-13: picking a voice must not speak the answer in Write. */
+        if (currentScreen === "learn" && learn.mode === "C") return;
         if (currentScreen === "intro") {
           if (tap.phase === "listen" && tap.cur) speak(tap.cur.en);
           else if (tap.cur) speak(tap.cur.en);
@@ -5401,6 +5407,7 @@
     });
     $("#btn-speak").addEventListener("click", function () {
       if (!learn.cur) return;
+      if (learn.mode === "C") return;      // Write stays silent (Jay 2026-11-13)
       if (learn.mode === "B") speakRepeat(learn.cur.en, dictRepeat());
       else speak(learn.cur.en);
     });
