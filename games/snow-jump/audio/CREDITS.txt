@@ -18,3 +18,10 @@ Word / question cues (baked mp3s named from the JSON pack, not a hardcoded engin
 
 Correct-answer chime and combo pitch steps are short WebAudio tones (no speech).
 Play-time loading uses relative ./audio/*.mp3 paths from the Pages site.
+
+Polar bear voice (added 2026-12-02):
+  bear-growl.mp3 — the walking growl, 2.25 s
+  bear-roar.mp3  — the short roar when a skier hits the bear, 1.25 s
+  Both are synthesised on this Mac by scripts/make-bear-voice.py: a rough glottal source with
+  bear-sized formants, breath noise and a growl rattle, saturated and baked to mono 64 kbps mp3.
+  No third-party recording, no TTS, no speech, no paid model. Re-run the script to regenerate.
